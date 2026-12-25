@@ -1,4 +1,10 @@
+[![Fjell HTTP API · Rust. Requests and responses.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-http-api.jpg)](https://getfjell.com/http-api.html?language=rust)
+
+[Field guide](https://getfjell.com/http-api.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-http-api) · [Connections](https://getfjell.com/architecture.html?language=rust#part-http-api) · [Playbook](https://github.com/fjellgrunn/rust-http-api/blob/498540b438e82639729866843aef83e8643cbca2/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell http-api for Rust
+
+> Put the HTTP boundary behind a small interface. Check success and failure on the same path and preserve the original request identity.
 
 **Source preview · Rust 1.89+ · Apache-2.0**
 
