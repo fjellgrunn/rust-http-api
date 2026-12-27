@@ -1,14 +1,26 @@
-[![Fjell HTTP API · Rust. Requests and responses.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-http-api.jpg)](https://getfjell.com/http-api.html?language=rust)
+# fjell-http-api · Rust
 
-[Field guide](https://getfjell.com/http-api.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-http-api) · [Connections](https://getfjell.com/architecture.html?language=rust#part-http-api) · [Playbook](https://github.com/fjellgrunn/rust-http-api/blob/498540b438e82639729866843aef83e8643cbca2/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Declare route segment types, parse a root-first path into an Item key and construct a response. Supply the network transport separately.
 
-# Fjell http-api for Rust
+[Source preview 0.1.0-alpha.1](https://github.com/fjellgrunn/rust-http-api/tree/498540b438e82639729866843aef83e8643cbca2) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Put the HTTP boundary behind a small interface. Check success and failure on the same path and preserve the original request identity.
+## Map a URL to a key
 
-**Source preview · Rust 1.89+ · Apache-2.0**
+A route lists the outermost parent first. A Fjell location list puts the nearest parent first. Parse each segment with its declared ID type. A string with the characters `0` and a numeric zero need different handling.
 
-Typed root-first Fjell routes and private JSON response metadata.
+**Public API** · `IdType`, `Segment`, `Route`, `Response`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`.
+
+```toml
+fjell-http-api = { git = "https://github.com/fjellgrunn/rust-http-api", rev = "498540b438e82639729866843aef83e8643cbca2" }
+```
+
+[API reference](https://getfjell.com/http-api.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-http-api) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-http-api)
+
+## Implementation details
 
 A route maps fixed collection names and ID types onto a full primary or contained key.
 A URL lists the outermost parent first. The portable location array goes the other way.
@@ -38,7 +50,7 @@ fn main() -> fjell_types::Result<()> {
 ## Component boundary
 
 - Cargo crate `fjell-http-api` exposes `fjell_http_api`. See the [implementation](src/lib.rs) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/rust-types)
+- Related libraries · [types](https://github.com/fjellgrunn/rust-types)
 - The [component guide](https://getfjell.com/http-api.html) compares roles across languages. The [Rust integration repository](https://github.com/fjellgrunn/rust) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
